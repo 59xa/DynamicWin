@@ -14,10 +14,31 @@
 <p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/59xa/DynamicWin-Legacy">DynamicWin-Legacy</a> developed by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/FlorianButz">Florian Butz</a> and <a rel="cc:attributionURL dct:maintainer" property="cc:attributionName" href="https://github.com/59xa">59xa</a> is licenced under <a href="https://creativecommons.org/licenses/by-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-SA 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1" alt=""></a></p>
 
 > [!WARNING]
-> As of **31st May, 2026**, DynamicWin-Legacy is feature complete, and will no longer receive further updates moving forward. The maintainer of this repository will instead shift development focus on DynamicWin's successor. Stay tuned for more details [here](https://github.com/project-vibrance).
+> As of **31st May, 2026**, DynamicWin-Legacy is feature complete, and will no longer receive further updates moving forward. The maintainer of this repository has shifted development focus on **Vibrance**, DynamicWin's successor. To install Vibrance, click [here](https://github.com/project-vibrance/app/releases/latest).
 
 > [!NOTE]
 > This repository holds the legacy code and releases for DynamicWin developed by [FlorianButz](https://github.com/FlorianButz), and is maintained by [59xa](https://github.com/59xa). Please do not report issues and missing features in this repository regarding V2 as this repository only accepts version 1.0 issues. For V2 releases, click [here](https://github.com/FlorianButz/DynamicWin/releases).
+
+### Superseded by Vibrance
+<p align="center">
+  <img style="border-radius:15px; margin:15px 0 15px 0" src="readme-files/vibrance.png" alt="animated" width="100%" height="auto" />
+</p>
+
+> [!NOTE]
+> To get started with installing **Vibrance** on your device, click [here](https://github.com/project-vibrance/app/releases/latest).
+
+**DynamicWin-Legacy's successor, Vibrance, is now out on Public Beta. It offers the following**:
+
+- Windows, macOS and Linux native support
+- Lightweight and fast, efficiency-first design
+- Multi-monitor support
+- Native Liquid Glass effect for Windows devices
+- Built from the ground up with our in-house engine [**vibranceUI**](https://github.com/project-vibrance/engine)
+- Continuous long-term support
+
+Some existing features in DynamicWin-Legacy may not yet exist on Vibrance day one. We are working hard to reintroduce them as we progress with development.
+
+Your current configuration will be carried over to **Vibrance** by exporting your `.dwlegacy` configuration file in settings.
 
 ### What is it?
 A [Dynamic Island](https://support.apple.com/en-gb/guide/iphone/iph28f50d10d/ios)-inspired Windows software that brings in a bunch of features like widgets or a file tray that works like a clipboard.

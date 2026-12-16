@@ -10,6 +10,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Windows.Input;
+using Microsoft.Win32;
 
 namespace DynamicWin.UI.Menu.Menus
 {
@@ -90,6 +91,30 @@ namespace DynamicWin.UI.Menu.Menus
 
             foreach (var option in customOptions)
                 option.LoadSettings();
+
+            AddGap(objects, island, 10f);
+            AddTitle(objects, island, "Vibrance");
+            AddBodyText(objects, island, "The successor of DynamicWin-Legacy, now in Public Beta.");
+            float vibranceButtonWidth = Math.Max(IslandSize().X - 360, 230f);
+            var installVibranceBtn = new DWTextButton(
+                island,
+                "Install Vibrance",
+                new Vec2(ContentLeft, 0),
+                new Vec2(vibranceButtonWidth, 32),
+                VibranceAnnouncementWindow.OpenReleasesPage,
+                UIAlignment.TopLeft);
+            installVibranceBtn.Anchor.X = 0;
+            AddContent(objects, installVibranceBtn);
+
+            var exportConfigBtn = new DWTextButton(
+                island,
+                "Export .dwlegacy configuration",
+                new Vec2(ContentLeft, 0),
+                new Vec2(vibranceButtonWidth, 32),
+                ExportConfiguration,
+                UIAlignment.TopLeft);
+            exportConfigBtn.Anchor.X = 0;
+            AddContent(objects, exportConfigBtn);
 
             AddGap(objects, island, 10f);
             AddTitle(objects, island, "General");
@@ -549,6 +574,41 @@ namespace DynamicWin.UI.Menu.Menus
             }
         }
 
+        private void ExportConfiguration()
+        {
+            var dialog = new SaveFileDialog
+            {
+                AddExtension = false,
+                FileName = "config.dwlegacy",
+                Filter = "DynamicWin-Legacy configuration (*.dwlegacy)|*.dwlegacy",
+                OverwritePrompt = true,
+                Title = "Export .dwlegacy configuration"
+            };
+
+            if (dialog.ShowDialog() != true)
+                return;
+
+            try
+            {
+                SaveManager.SaveAll();
+                string configPath = Path.Combine(SaveManager.SavePath, "config.dwlegacy");
+                File.Copy(configPath, dialog.FileName, overwrite: true);
+                System.Windows.MessageBox.Show(
+                    "Your configuration was exported successfully.",
+                    "Vibrance",
+                    System.Windows.MessageBoxButton.OK,
+                    System.Windows.MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                System.Windows.MessageBox.Show(
+                    $"Could not export the configuration: {ex.Message}",
+                    "Vibrance",
+                    System.Windows.MessageBoxButton.OK,
+                    System.Windows.MessageBoxImage.Error);
+            }
+        }
+
         private void ResetConfig()
         {
             resetConfigIndexCount += 1;
@@ -563,7 +623,7 @@ namespace DynamicWin.UI.Menu.Menus
                     resetConfigBtn.Text.SilentSetText("Are you sure");
                     break;
                 case 2:
-                    string path = Path.Combine(SaveManager.SavePath, "Settings.json");
+                    string path = Path.Combine(SaveManager.SavePath, "config.dwlegacy");
 
                     if (File.Exists(path))
                         File.Delete(path);

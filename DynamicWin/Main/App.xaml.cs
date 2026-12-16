@@ -117,6 +117,15 @@ namespace DynamicWin
 
             mainForm.Show();
 
+            if (!SaveManager.Contains("vibranceAnnouncement.dismissed")
+                || !(bool)SaveManager.Get("vibranceAnnouncement.dismissed"))
+            {
+                Current.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    new VibranceAnnouncementWindow().Show();
+                }), DispatcherPriority.ApplicationIdle);
+            }
+
             Current.Dispatcher.BeginInvoke(new Action(() =>
             {
                 ForceTopMost(mainForm);

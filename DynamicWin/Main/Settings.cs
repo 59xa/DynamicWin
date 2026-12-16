@@ -223,7 +223,7 @@ namespace DynamicWin.Main
                 AfterSettingsLoaded();
             }catch(Exception e)
             {
-                MessageBox.Show("An error occured trying to load the settings. Please revert back to the default settings by deleting the \"Settings.json\" file located under \"%appdata%/DynamicWin/\".");
+                MessageBox.Show("An error occured trying to load the settings. Please revert back to the default settings by deleting the \"config.dwlegacy\" file located under \"%appdata%/DynamicWin/\".");
 
                 smallWidgetsLeft = new List<string>();
                 smallWidgetsRight = new List<string>();

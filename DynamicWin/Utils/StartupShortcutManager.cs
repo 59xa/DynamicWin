@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
-using System.Reflection;
-using IWshRuntimeLibrary;
+using System.Runtime.InteropServices;
 
 namespace DynamicWin.Utils
 {
@@ -32,12 +31,29 @@ namespace DynamicWin.Utils
 
             string exePath = Process.GetCurrentProcess().MainModule.FileName;
 
-            WshShell wshShell = new WshShell();
-            IWshShortcut shortcut = (IWshShortcut)wshShell.CreateShortcut(shortcutPath);
-            shortcut.TargetPath = exePath;
-            shortcut.WorkingDirectory = Path.GetDirectoryName(exePath);
-            shortcut.Description = "Launches the app on system startup.";
-            shortcut.Save();
+            Type shellType = Type.GetTypeFromProgID("WScript.Shell")
+                ?? throw new InvalidOperationException("Windows Script Host is unavailable.");
+            object shell = Activator.CreateInstance(shellType)
+                ?? throw new InvalidOperationException("Could not create the Windows Script Host object.");
+            object? shortcut = null;
+
+            try
+            {
+                dynamic automation = shell;
+                shortcut = automation.CreateShortcut(shortcutPath);
+                dynamic shortcutAutomation = shortcut;
+                shortcutAutomation.TargetPath = exePath;
+                shortcutAutomation.WorkingDirectory = Path.GetDirectoryName(exePath);
+                shortcutAutomation.Description = "Launches the app on system startup.";
+                shortcutAutomation.Save();
+            }
+            finally
+            {
+                if (shortcut != null && Marshal.IsComObject(shortcut))
+                    Marshal.FinalReleaseComObject(shortcut);
+                if (Marshal.IsComObject(shell))
+                    Marshal.FinalReleaseComObject(shell);
+            }
 
             Console.WriteLine("Shortcut created successfully.");
         }
