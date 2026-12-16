@@ -15,7 +15,8 @@ namespace DynamicWin.Utils
         public static Dictionary<string, object> SaveData { get { return data; } set => data = value; }
 
         public static string SavePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DynamicWin");
-        static string fileName = "Settings.json";
+        private const string FileName = "config.dwlegacy";
+        private static readonly string[] LegacyFileNames = { "config.json", "Settings.json" };
 
         static string cachedJsonSave = "";
 
@@ -25,14 +26,23 @@ namespace DynamicWin.Utils
 
             if (!Directory.Exists(SavePath)) Directory.CreateDirectory(SavePath);
 
-            var fullPath = Path.Combine(SavePath, fileName);
+            var fullPath = Path.Combine(SavePath, FileName);
 
             if (!File.Exists(fullPath))
             {
-                var fs = File.Create(fullPath);
-                fs.Close();
-                File.WriteAllText(fullPath, JsonConvert.SerializeObject(new Dictionary<string, object>()));
+                foreach (var legacyFileName in LegacyFileNames)
+                {
+                    var legacyPath = Path.Combine(SavePath, legacyFileName);
+                    if (!File.Exists(legacyPath))
+                        continue;
+
+                    File.Move(legacyPath, fullPath);
+                    break;
+                }
             }
+
+            if (!File.Exists(fullPath))
+                File.WriteAllText(fullPath, JsonConvert.SerializeObject(new Dictionary<string, object>()));
 
             var json = File.ReadAllText(fullPath);
             cachedJsonSave = json;
@@ -44,7 +54,7 @@ namespace DynamicWin.Utils
         {
             if (!Directory.Exists(SavePath)) Directory.CreateDirectory(SavePath);
 
-            var fullPath = Path.Combine(SavePath, fileName);
+            var fullPath = Path.Combine(SavePath, FileName);
             var json = JsonConvert.SerializeObject(data, Formatting.Indented);
 
             File.WriteAllText(fullPath, json);

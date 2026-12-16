@@ -20,7 +20,7 @@ namespace DynamicWin
         public static MMDevice? defaultDevice;
         public static MMDevice? defaultMicrophone;
 
-        public static string Version => "v1.7.2r";
+        public static string Version => "v1.7.3r";
         public static Channel ReleaseStream => Channel.Release;
         public static Architecture ProcessArchitecture => RuntimeInformation.ProcessArchitecture;
 
@@ -116,6 +116,15 @@ namespace DynamicWin
             WindowPositionHelper.CenterWindowOnMonitor(mainForm, screenIndex);
 
             mainForm.Show();
+
+            if (!SaveManager.Contains("vibranceAnnouncement.dismissed")
+                || !(bool)SaveManager.Get("vibranceAnnouncement.dismissed"))
+            {
+                Current.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    new VibranceAnnouncementWindow().Show();
+                }), DispatcherPriority.ApplicationIdle);
+            }
 
             Current.Dispatcher.BeginInvoke(new Action(() =>
             {
